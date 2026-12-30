@@ -177,3 +177,15 @@ python scripts/validate_export.py
 | 负利润 / 停牌处理 | ✅ 自动剔除，文档说明 |
 | is_valid 标记 | ✅ 过滤 PE<0 或 >100 的日期 |
 | 向量化性能优化 | ✅ 全量PE计算 <5s |
+
+## 数据库快照（换机开发用）
+
+完整 SQLite 缓存（1990-12-19 ~ 2026-12-02，解压后约 2.6GB）不在 `main`，存放在 `db-snapshot` 分支的分片压缩包中：
+
+```bash
+git clone -b db-snapshot --single-branch git@github.com:Jerry-15/index_pe_tracker.git db-snapshot
+mkdir -p data/cache
+cat db-snapshot/chunks/index_pe.db.zst.part-* | zstd -d -o data/cache/index_pe.db
+```
+
+恢复后直接 `pytest -q` 和 `streamlit run app/main.py` 即可，无需重新下载数据。
